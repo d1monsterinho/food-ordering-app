@@ -1,3 +1,5 @@
+import Button from "../ui/Button.jsx";
+
 export default function MealItem({name, price, description, image}) {
     const formattedPrice = new Intl.NumberFormat("de-DE", {
         style: "currency", currency: "EUR" })
@@ -15,7 +17,7 @@ export default function MealItem({name, price, description, image}) {
                 </div>
 
                 <p className="meal-item-actions">
-                    <button>Add to Cart</button>
+                    <Button>Add to Cart</Button>
                 </p>
             </article>
         </li>
