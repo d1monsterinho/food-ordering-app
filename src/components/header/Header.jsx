@@ -4,12 +4,18 @@ import logoImg from '../../assets/logo.jpg'
 import Button from "../ui/Button.jsx";
 import {CartContext} from "../../store/CartContext.jsx";
 import Cart from "../cart/Cart.jsx";
+import {CartProgressContext} from "../../store/CartProgressContext.jsx";
 
 export default function Header() {
     const cartContext = use(CartContext);
+    const cartProgressContext = use(CartProgressContext);
 
     const totalItemsQuantity
         = cartContext.items.reduce((accumulatedQuantity, item) => accumulatedQuantity + item.quantity, 0);
+
+    function handleCartClick() {
+        cartProgressContext.showCart();
+    }
 
     return (
         <>
@@ -20,7 +26,7 @@ export default function Header() {
                     <h1>Reactive Food</h1>
                 </div>
                 <nav>
-                    <Button textOnly>Cart ({totalItemsQuantity})</Button>
+                    <Button onClick={handleCartClick} textOnly>Cart ({totalItemsQuantity})</Button>
                 </nav>
             </header>
         </>
