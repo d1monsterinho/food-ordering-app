@@ -1,0 +1,22 @@
+import {useEffect, useRef} from "react";
+import {createPortal} from "react-dom";
+
+export default function GenericModal({ className, children, open }) {
+    const dialogRef = useRef();
+
+    let styles = 'modal';
+    styles += className ? ' ' + className : '';
+    const modalPortal = document.getElementById('modal');
+
+    useEffect(() => {
+        if (open) {
+            dialogRef.current.showModal();
+        }
+    }, [open]);
+
+    return createPortal(
+        <dialog className={styles} ref={dialogRef}>
+            {children}
+        </dialog>
+    , modalPortal);
+}
