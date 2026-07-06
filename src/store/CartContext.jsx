@@ -33,7 +33,6 @@ export function cartReducer(state, action) {
             });
         }
 
-        console.log(updatedItems);
         return {
             ...state,
             items: updatedItems,

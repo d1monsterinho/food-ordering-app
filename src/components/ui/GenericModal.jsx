@@ -9,9 +9,13 @@ export default function GenericModal({ className, children, open }) {
     const modalPortal = document.getElementById('modal');
 
     useEffect(() => {
+        const dialog = dialogRef.current;
+
         if (open) {
-            dialogRef.current.showModal();
+            dialog.showModal();
         }
+
+        return () => dialog.close();
     }, [open]);
 
     return createPortal(
