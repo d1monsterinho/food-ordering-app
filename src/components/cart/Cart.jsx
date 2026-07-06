@@ -11,11 +11,15 @@ export default function Cart() {
     const cartProgressContext = use(CartProgressContext);
 
     const items = cartContext.items;
-    const totalPrice = items.reduce((prevTotalPrice, item) => prevTotalPrice + item.price * item.quantity, 0);
-    const formattedTotalPrice = formatNumberToEurCurrency(totalPrice);
+    const formattedTotalPrice = cartContext.getFormattedTotalPrice();
+    const isCheckoutDisabled = cartContext.items.length === 0;
 
     function handleCloseClick() {
         cartProgressContext.closeCart();
+    }
+
+    function handleCheckoutClick() {
+        cartProgressContext.showCheckout();
     }
 
     return (
@@ -27,7 +31,7 @@ export default function Cart() {
             <p className="cart-total">{formattedTotalPrice}</p>
             <p className="modal-actions">
                 <Button onClick={handleCloseClick} textOnly>Close</Button>
-                <Button>Checkout</Button>
+                <Button onClick={handleCheckoutClick} disabled={isCheckoutDisabled}>Checkout</Button>
             </p>
         </GenericModal>
     )

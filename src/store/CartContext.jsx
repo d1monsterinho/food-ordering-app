@@ -1,10 +1,13 @@
 import {createContext, useReducer, useState} from "react";
+import {formatNumberToEurCurrency} from "../utils/formatting.js";
 
 const ADD_ITEM_TYPE = 'ADD_ITEM';
 const REMOVE_ITEM_TYPE = 'REMOVE_ITEM';
 
 export const CartContext = createContext({
     items: [],
+    getFormattedTotalPrice: () => {
+    }, //currently only EUR currency support is considered
     addItem: item => {
     },
     removeItem: item => {
@@ -71,6 +74,12 @@ export function CartContextProvider({children}) {
         items: [],
     });
 
+    function getFormattedTotalPrice() {
+        return formatNumberToEurCurrency(
+            cart.items.reduce((prevTotalPrice, item) => prevTotalPrice + item.price * item.quantity, 0)
+        );
+    }
+
     function addItem(item) {
         dispatchCartAction({
             type: ADD_ITEM_TYPE,
@@ -87,6 +96,7 @@ export function CartContextProvider({children}) {
 
     const cartContext = {
         items: cart.items,
+        getFormattedTotalPrice,
         addItem,
         removeItem,
     }

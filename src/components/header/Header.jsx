@@ -5,6 +5,7 @@ import Button from "../ui/Button.jsx";
 import {CartContext} from "../../store/CartContext.jsx";
 import Cart from "../cart/Cart.jsx";
 import {CartProgressContext} from "../../store/CartProgressContext.jsx";
+import Checkout from "../checkout/Checkout.jsx";
 
 export default function Header() {
     const cartContext = use(CartContext);
@@ -20,6 +21,7 @@ export default function Header() {
     return (
         <>
             <Cart />
+            <Checkout />
             <header id="main-header">
                 <div id="title">
                     <img src={logoImg} alt="Ordering app logo image"/>

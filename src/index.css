@@ -132,6 +132,12 @@ h1 {
   color: #312c1d;
 }
 
+.modal-actions .button:disabled {
+  color: wheat;
+  background-color: grey;
+  border: 0;
+}
+
 .cart-total {
   display: flex;
   justify-content: flex-end;
