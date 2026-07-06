@@ -1,11 +1,14 @@
 import Header from "./components/header/Header.jsx";
 import Meals from "./components/meals/Meals.jsx";
+import {CartContextProvider} from "./store/CartContext.jsx";
 
 function App() {
     return (
         <>
-            <Header/>
-            <Meals/>
+            <CartContextProvider>
+                <Header/>
+                <Meals/>
+            </CartContextProvider>
         </>
     );
 }
