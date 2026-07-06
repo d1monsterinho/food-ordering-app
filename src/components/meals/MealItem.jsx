@@ -1,9 +1,23 @@
-import Button from "../ui/Button.jsx";
+import {use} from "react";
 
-export default function MealItem({name, price, description, image}) {
-    const formattedPrice = new Intl.NumberFormat("de-DE", {
-        style: "currency", currency: "EUR" })
-        .format(price);
+import Button from "../ui/Button.jsx";
+import {CartContext, cartReducer} from "../../store/CartContext.jsx";
+import {formatNumberToEurCurrency} from "../../utils/formatting.js";
+
+export default function MealItem({id, name, price, description, image}) {
+    const cartContext = use(CartContext);
+
+    const formattedPrice = formatNumberToEurCurrency(price);
+
+    function handleAddToCartClick() {
+        cartContext.addItem({
+            id,
+            name,
+            price,
+            description,
+            image,
+        });
+    }
 
     return (
         <li className="meal-item">
@@ -17,7 +31,7 @@ export default function MealItem({name, price, description, image}) {
                 </div>
 
                 <p className="meal-item-actions">
-                    <Button>Add to Cart</Button>
+                    <Button onClick={handleAddToCartClick}>Add to Cart</Button>
                 </p>
             </article>
         </li>
