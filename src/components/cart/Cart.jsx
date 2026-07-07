@@ -15,7 +15,9 @@ export default function Cart() {
     const isCheckoutDisabled = cartContext.items.length === 0;
 
     function handleCloseClick() {
-        cartProgressContext.closeCart();
+        if (cartProgressContext.progress === 'cart') {
+            cartProgressContext.closeCart();
+        }
     }
 
     function handleCheckoutClick() {
@@ -23,7 +25,11 @@ export default function Cart() {
     }
 
     return (
-        <GenericModal className="cart" open={cartProgressContext.progress === 'cart'}>
+        <GenericModal
+            className="cart"
+            open={cartProgressContext.progress === 'cart'}
+            onClose={handleCloseClick}
+        >
             <h2>Cart</h2>
             <ul>
                 {items.map(item => <CartItem key={item.id} item={item} />)}

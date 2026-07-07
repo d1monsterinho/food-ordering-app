@@ -1,7 +1,7 @@
 import {useEffect, useRef} from "react";
 import {createPortal} from "react-dom";
 
-export default function GenericModal({ className, children, open }) {
+export default function GenericModal({ className, children, open, onClose }) {
     const dialogRef = useRef();
 
     let styles = 'modal';
@@ -19,7 +19,7 @@ export default function GenericModal({ className, children, open }) {
     }, [open]);
 
     return createPortal(
-        <dialog className={styles} ref={dialogRef}>
+        <dialog className={styles} ref={dialogRef} onClose={onClose}>
             {children}
         </dialog>
     , modalPortal);
