@@ -11,5 +11,5 @@ export function isPostalCode(value) {
 }
 
 export function isNotEmpty(value) {
-    return value.trim.length > 0;
+    return value.trim().length > 0;
 }

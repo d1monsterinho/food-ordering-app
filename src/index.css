@@ -204,10 +204,20 @@ h1 {
   border: 1px solid #ccc;
 }
 
+.invalid-input {
+  color: orangered;
+  font-size: 12px;
+  text-shadow: black 0.1pt 0.1pt;
+}
+
 .control-row {
   display: flex;
   justify-content: flex-start;
   gap: 1rem;
+}
+
+.control-row p {
+  align-self: end;
 }
 
 .button {
