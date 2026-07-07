@@ -1,22 +1,18 @@
 import {useEffect, useState} from "react";
 import {httpFetchAllMeals} from "../../utils/http.js";
 import MealItem from "./MealItem.jsx";
+import useHttp from "../../hooks/useHttp.jsx";
 
 export default function Meals() {
-    const [meals, setMeals] = useState([]);
-    const [areMealsLoading, setAreMealsLoading] = useState(false);
+    const {
+        sendRequest,
+        responseData: meals,
+        isLoading: areMealsLoading,
+    } = useHttp(httpFetchAllMeals, []);
 
     useEffect(() => {
-        async function fetchAllMeals() {
-            const allMeals = await httpFetchAllMeals();
-            setMeals(allMeals);
-            setAreMealsLoading(false);
-        }
-
-        setAreMealsLoading(true);
-        fetchAllMeals();
-
-    }, []);
+        sendRequest(null); // we can omit argument since target get request doesn't require any config
+    }, [httpFetchAllMeals]);
 
     return (
         <>
